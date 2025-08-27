@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obby Game - Codes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --header-color: #1e293b;
+      --text-color: #ffffff;
+      --btn-color: #3b82f6;
+      --accent-color: #fbbf24;
+      --expired-color: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: var(--header-color);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .codes-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .codes-section {
+      margin-bottom: 40px;
+    }
+
+    .codes-section h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .code-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .code-card {
+      background: var(--header-color);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .code-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .reward {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .copy-btn {
+      background: var(--btn-color);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .copy-btn:hover {
+      background: #2563eb;
+    }
+
+    .expired .code-name {
+      color: var(--expired-color);
+      text-decoration: line-through;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--header-color);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Haraos Indistory</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">contact</a></li>
+       <li><a href="GameInfo.html">Game Info</a></li>
+
+    </ul>
+  </nav>
+</header>
+
+<div class="codes-container">
+  <!-- Active Codes -->
+  <section class="codes-section">
+    <h2>Active Codes</h2>
+    <div class="code-list">
+
+      <div class="code-card">
+        <div class="code-name">WELCOME100</div>
+        <div class="reward">+100 Gold Coins</div>
+        <button class="copy-btn" onclick="copyCode('WELCOME100')">Copy</button>
+      </div>
+
+      <div class="code-card">
+        <div class="code-name">SuperCrystals</div>
+        <div class="reward">+50 Spirit Crystals</div>
+        <button class="copy-btn" onclick="copyCode('SUPERGEMS')">Copy</button>
+      </div>
+
+      <div class="code-card">
+        <div class="code-name">DevineIntervision</div>
+        <div class="reward">+10 Divine Essence</div>
+        <button class="copy-btn" onclick="copyCode('DevineIntervision')">Copy</button>
+      </div>
+
+      <div class="code-card">
+        <div class="code-name">Meglidon</div>
+        <div class="reward">+500 Gold Coins</div>
+        <button class="copy-btn" onclick="copyCode('Meglidon')">Copy</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Expired Codes -->
+  <section class="codes-section">
+    <h2>Expired Codes</h2>
+    <div class="code-list">
+      <div class="code-card expired">
+        <div class="code-name">OLDGIFT</div>
+        <div class="reward">Expired</div>
+      </div>
+      <div class="code-card expired">
+        <div class="code-name">HAPPY2023</div>
+        <div class="reward">Expired</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> My-Rpg-game. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function copyCode(code) {
+    navigator.clipboard.writeText(code).then(() => {
+      alert("Code copied: " + code);
+    });
+  }
+</script>
+
+</body>
+</html>
